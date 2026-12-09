@@ -1,0 +1,12 @@
+# Local databases, encryption keys, and TLS certificates
+.local/
+*.db
+*.db-wal
+*.db-shm
+*.key
+
+# Local environment settings
+.env
+
+# Compiled Windows executable
+*.exe
