@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register | EnChat</title>
+</head>
+<body>
+  <main>
+    <h1>Create an EnChat account</h1>
+
+    <form method="post" action="/register">
+      <p>
+        <label>Display name
+          <input name="display_name" autocomplete="nickname" maxlength="100" required>
+        </label>
+      </p>
+      <p>
+        <label>Username
+          <input name="username" autocomplete="username" pattern="[A-Za-z0-9_]{3,32}"
+                 title="Use 3–32 letters, numbers, or underscores" required>
+        </label>
+      </p>
+      <p>
+        <label>Email
+          <input type="email" name="email" autocomplete="email" maxlength="254" required>
+        </label>
+      </p>
+      <p>
+        <label>Password
+          <input type="password" name="password" autocomplete="new-password"
+                 minlength="8" maxlength="72" required>
+        </label>
+      </p>
+      <button type="submit">Create account</button>
+    </form>
+  </main>
+</body>
+</html>
