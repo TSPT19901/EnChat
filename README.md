@@ -1,16 +1,49 @@
 # EnChat
 
-EnChat is a Go project for demonstrating encrypted messaging. The first
-milestone starts a local HTTP server and displays a welcome message.
+EnChat is a Go project for demonstrating encrypted messaging.
+
+## Current features
+
+- Account registration
+- Username or email login
+- Password hashing with bcrypt
+- SQLite database
+- Session management
+- Logout
+
+## Requirements
+
+Go 1.23 or newer.
 
 ## Run locally
 
-Install Go 1.23 or newer. Open a terminal in the folder containing `go.mod`
-and run:
+Open PowerShell in the EnChat folder.
 
-```sh
+```powershell
+go mod download
+go test ./...
 go run .
 ```
 
-Open http://127.0.0.1:8080 in your browser. You should see “Welcome to EnChat!”
-Press Ctrl+C in the terminal to stop the server.
+Open the registration page.
+
+http://127.0.0.1:8080/register.html
+
+Open the login page.
+
+http://127.0.0.1:8080/login.html
+
+## Database
+
+SQLite automatically creates .local/simplified.db.
+
+Keep the .local directory private.
+
+## Testing
+
+1. Register a new account.
+2. Log in using the username.
+3. Refresh the browser.
+4. Log out.
+5. Log in using the email.
+6. Check that duplicate usernames and emails are rejected.

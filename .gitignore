@@ -1,12 +1,18 @@
-# Local databases, encryption keys, and TLS certificates
+# Local databases and encryption keys
 .local/
 *.db
-*.db-wal
 *.db-shm
-*.key
+*.db-wal
 
-# Local environment settings
+# TLS certificates and private settings
+*.key
+*.pem
+*.crt
 .env
 
-# Compiled Windows executable
+# Compiled applications
+EnChat
+enchat
+enchat.exe
 *.exe
+.DS_Store

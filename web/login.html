@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log in | EnChat</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+</head>
+
+<body data-page="login" class="auth-page">
+
+    <main class="auth-card">
+
+        <div class="brand-logo">E</div>
+
+        <h1>Welcome back</h1>
+
+        <p class="muted">Log in to your account.</p>
+
+        <form id="auth-form">
+
+            <label for="identifier">
+                Username or email
+            </label>
+
+            <input id="identifier"
+                   name="identifier"
+                   type="text"
+                   autocomplete="username"
+                   autocapitalize="none"
+                   spellcheck="false"
+                   maxlength="254"
+                   required>
+
+            <label for="password">
+                Password
+            </label>
+
+            <input id="password"
+                   name="password"
+                   type="password"
+                   autocomplete="current-password"
+                   placeholder="Your password"
+                   required>
+
+            <button class="primary full" type="submit">
+                Log in
+            </button>
+
+        </form>
+
+        <p id="auth-status"
+           class="form-status"
+           role="status"></p>
+
+        <p class="auth-footer">
+            New to EnChat?
+            <a href="/register.html">Create an account</a>
+        </p>
+
+    </main>
+
+</body>
+</html>

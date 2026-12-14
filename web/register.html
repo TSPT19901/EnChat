@@ -1,39 +1,69 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Register | EnChat</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Register | EnChat</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/account.js" defer></script>
 </head>
-<body>
-  <main>
-    <h1>Create an EnChat account</h1>
 
-    <form method="post" action="/register">
-      <p>
-        <label>Display name
-          <input name="display_name" autocomplete="nickname" maxlength="100" required>
-        </label>
-      </p>
-      <p>
-        <label>Username
-          <input name="username" autocomplete="username" pattern="[A-Za-z0-9_]{3,32}"
-                 title="Use 3–32 letters, numbers, or underscores" required>
-        </label>
-      </p>
-      <p>
-        <label>Email
-          <input type="email" name="email" autocomplete="email" maxlength="254" required>
-        </label>
-      </p>
-      <p>
-        <label>Password
-          <input type="password" name="password" autocomplete="new-password"
-                 minlength="8" maxlength="72" required>
-        </label>
-      </p>
-      <button type="submit">Create account</button>
-    </form>
-  </main>
+<body data-page="register" class="auth-page">
+
+    <main class="auth-card">
+
+        <div class="brand-logo">E</div>
+
+        <h1>Create an account</h1>
+
+        <form id="form">
+
+            <label>
+                Display name
+                <input name="name" maxlength="80" required>
+            </label>
+
+            <label>
+                Username
+                <input name="username"
+                       autocomplete="username"
+                       pattern="[a-zA-Z0-9_]{3,24}"
+                       required>
+            </label>
+
+            <label>
+                Email
+                <input name="email"
+                       type="email"
+                       autocomplete="email"
+                       autocapitalize="none"
+                       spellcheck="false"
+                       maxlength="254"
+                       required>
+            </label>
+
+            <label>
+                Password
+                <input name="password"
+                       type="password"
+                       minlength="8"
+                       autocomplete="new-password"
+                       required>
+            </label>
+
+            <button class="primary full">
+                Create account
+            </button>
+
+        </form>
+
+        <p id="status" role="status"></p>
+
+        <p class="auth-footer">
+            <a href="/login.html">Back to login</a>
+        </p>
+
+    </main>
+
 </body>
 </html>
