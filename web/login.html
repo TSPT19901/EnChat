@@ -1,65 +1,49 @@
 <!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Log in | EnChat</title>
-    <link rel="stylesheet" href="/style.css">
-    <script src="/script.js" defer></script>
-</head>
-
-<body data-page="login" class="auth-page">
-
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/script.js?v=4" defer></script>
+  </head>
+  <body data-page="login" class="auth-page">
     <main class="auth-card">
-
-        <div class="brand-logo">E</div>
-
-        <h1>Welcome back</h1>
-
-        <p class="muted">Log in to your account.</p>
-
-        <form id="auth-form">
-
-            <label for="identifier">
-                Username or email
-            </label>
-
-            <input id="identifier"
-                   name="identifier"
-                   type="text"
-                   autocomplete="username"
-                   autocapitalize="none"
-                   spellcheck="false"
-                   maxlength="254"
-                   required>
-
-            <label for="password">
-                Password
-            </label>
-
-            <input id="password"
-                   name="password"
-                   type="password"
-                   autocomplete="current-password"
-                   placeholder="Your password"
-                   required>
-
-            <button class="primary full" type="submit">
-                Log in
-            </button>
-
-        </form>
-
-        <p id="auth-status"
-           class="form-status"
-           role="status"></p>
-
-        <p class="auth-footer">
-            New to EnChat?
-            <a href="/register.html">Create an account</a>
-        </p>
-
+      <div class="brand-logo">E</div>
+      <h1>Welcome back</h1>
+      <p class="muted">Log in to your account.</p>
+      <form method="post" id="auth-form">
+        <label for="identifier">Username or email</label>
+        <input
+          id="identifier"
+          name="identifier"
+          type="text"
+          autocomplete="username"
+          autocapitalize="none"
+          spellcheck="false"
+          maxlength="254"
+          required
+        />
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          required
+          placeholder="Your password"
+        />
+        <button class="primary full" type="submit">Log in</button>
+      </form>
+      <section id="recovery" aria-live="polite" hidden>
+        <h2>Your new recovery code</h2>
+        <p>Save this code privately before you leave. You will need it to reset your password.</p>
+        <p id="recovery-code" style="padding: 12px; border: 1px solid #b3bddd; border-radius: 8px; overflow-wrap: anywhere; user-select: all; font: 600 16px/1.6 monospace"></p>
+        <a href="/">Continue to EnChat</a>
+      </section>
+      <p id="auth-status" class="form-status" role="status"></p>
+      <p class="auth-footer"><a href="/reset.html">Forgot password?</a></p>
+      <p class="auth-footer">New to EnChat? <a href="/register.html">Create an account</a></p>
     </main>
-
-</body>
+  </body>
 </html>

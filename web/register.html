@@ -1,69 +1,53 @@
 <!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Register | EnChat</title>
-    <link rel="stylesheet" href="/style.css">
-    <script src="/account.js" defer></script>
-</head>
-
-<body data-page="register" class="auth-page">
-
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/account.js?v=4" defer></script>
+  </head>
+  <body data-page="register" class="auth-page">
     <main class="auth-card">
-
-        <div class="brand-logo">E</div>
-
-        <h1>Create an account</h1>
-
-        <form id="form">
-
-            <label>
-                Display name
-                <input name="name" maxlength="80" required>
-            </label>
-
-            <label>
-                Username
-                <input name="username"
-                       autocomplete="username"
-                       pattern="[a-zA-Z0-9_]{3,24}"
-                       required>
-            </label>
-
-            <label>
-                Email
-                <input name="email"
-                       type="email"
-                       autocomplete="email"
-                       autocapitalize="none"
-                       spellcheck="false"
-                       maxlength="254"
-                       required>
-            </label>
-
-            <label>
-                Password
-                <input name="password"
-                       type="password"
-                       minlength="8"
-                       autocomplete="new-password"
-                       required>
-            </label>
-
-            <button class="primary full">
-                Create account
-            </button>
-
-        </form>
-
-        <p id="status" role="status"></p>
-
-        <p class="auth-footer">
-            <a href="/login.html">Back to login</a>
-        </p>
-
+      <div class="brand-logo">E</div>
+      <h1>Create an account</h1>
+      <p class="muted">Save the recovery code shown after registration.</p>
+      <form method="post" id="form">
+        <label>Display name<input name="name" maxlength="80" required /></label>
+        <label>Username<input
+            name="username"
+            autocomplete="username"
+            pattern="[a-zA-Z0-9_]{3,24}"
+            required
+          />
+        </label>
+        <label>Email<input
+            name="email"
+            type="email"
+            autocomplete="email"
+            autocapitalize="none"
+            spellcheck="false"
+            maxlength="254"
+            required
+          />
+        </label>
+        <label>Password<input
+            name="password"
+            type="password"
+            minlength="8"
+            autocomplete="new-password"
+            required
+          />
+        </label>
+        <button class="primary full">Create account</button>
+      </form>
+      <section id="recovery" aria-live="polite" hidden>
+        <h2>Your new recovery code</h2>
+        <p>Save this code privately before you leave. You will need it to reset your password.</p>
+        <p id="recovery-code" style="padding: 12px; border: 1px solid #b3bddd; border-radius: 8px; overflow-wrap: anywhere; user-select: all; font: 600 16px/1.6 monospace"></p>
+      </section>
+      <p id="status" role="status"></p>
+      <p class="auth-footer"><a href="/login.html">Back to login</a></p>
     </main>
-
-</body>
+  </body>
 </html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reset | EnChat</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/account.js?v=4" defer></script>
+  </head>
+  <body data-page="reset" class="auth-page">
+    <main class="auth-card">
+      <div class="brand-logo">E</div>
+      <h1>Reset your password</h1>
+      <p class="muted">Enter your username and the latest code you saved. A reset signs you out on every device.</p>
+      <form method="post" id="form">
+        <label>Username<input name="username" autocomplete="username" required /></label>
+        <label>Recovery code<input name="code" autocomplete="off" type="password" spellcheck="false" required
+          />
+        </label>
+        <label>New password<input
+            name="password"
+            type="password"
+            minlength="8"
+            autocomplete="new-password"
+            required
+          />
+        </label>
+        <button class="primary full">Set new password</button>
+      </form>
+      <section id="recovery" aria-live="polite" hidden>
+        <h2>Your new recovery code</h2>
+        <p>Save this replacement code privately. The previous code no longer works.</p>
+        <p id="recovery-code" style="padding: 12px; border: 1px solid #b3bddd; border-radius: 8px; overflow-wrap: anywhere; user-select: all; font: 600 16px/1.6 monospace"></p>
+      </section>
+      <p id="status" role="status"></p>
+      <p class="auth-footer"><a href="/login.html">Back to login</a></p>
+    </main>
+  </body>
+</html>
