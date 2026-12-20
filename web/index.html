@@ -1,32 +1,90 @@
 <!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>EnChat | Account</title>
-    <link rel="stylesheet" href="/style.css">
-    <script src="/script.js" defer></script>
-</head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EnChat · Messages</title>
+    <link rel="stylesheet" href="/style.css?v=8" />
+    <script src="/script.js?v=8" defer></script>
+  </head>
+  <body data-page="chat" class="chat-page">
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Contacts">
+        <div class="sidebar-top">
+          <div class="brand-row">
+            <span class="brand-logo small">E</span><span class="brand-name">EnChat</span>
+          </div>
 
-<body data-page="chat" class="auth-page">
-
-    <main class="auth-card">
-
-        <div class="brand-logo">E</div>
-
-        <h1>
-            Welcome, <span id="my-name"></span>
-        </h1>
-
-        <p id="chat-status" role="status"></p>
-
-        <button id="logout"
-                type="button"
-                class="secondary full">
-            Log out
-        </button>
-
+          <div class="account-row">
+            <div class="avatar self">Me</div>
+            <span id="my-name">Loading...</span>
+          </div>
+        </div>
+        <nav id="views" aria-label="Inbox views">
+          <button data-view="chats" aria-pressed="true">Chats</button
+          ><button data-view="contacts">Contacts</button
+          ><button data-view="find">Find users</button>
+        </nav>
+        <input
+          id="search"
+          type="search"
+          placeholder="Search by @username"
+          aria-label="Find users by username"
+          hidden
+        />
+        <div class="contacts-heading">
+          <h2 id="list-title">Chats</h2>
+          <button
+            id="refresh-users"
+            class="icon-button"
+            type="button"
+            title="Refresh contacts"
+            aria-label="Refresh contacts"
+          >
+            ↻
+          </button>
+        </div>
+        <div id="contacts" class="contacts" aria-label="Available users"></div>
+        <div class="sidebar-bottom">
+          <button id="logout" type="button" class="secondary full">Log out</button>
+          <p>Messages are encrypted in the database.</p>
+        </div>
+      </aside>
+      <section class="conversation" aria-label="Conversation">
+        <header class="chat-header">
+          <div class="chat-contact">
+            <div id="peer-avatar" class="avatar" aria-hidden="true">?</div>
+            <div>
+              <h1 id="peer-name">Your conversations</h1>
+              <div id="connection-status" class="connection-status" role="status">
+                Connecting...
+              </div>
+            </div>
+          </div>
+          <button class="secondary" id="back" hidden>Inbox</button>
+        </header>
+        <div id="messages" class="messages" aria-live="polite">
+          <div class="empty-state">
+            <div class="empty-icon">✉</div>
+            <h2>Start a conversation</h2>
+            <p>Open a recent chat or use Find users to add your first contact.</p>
+          </div>
+        </div>
+        <form id="message-form" class="message-form">
+          <label class="sr-only" for="message-input">Your message</label>
+          <input
+            id="message-input"
+            placeholder="Select a person to start chatting..."
+            autocomplete="off"
+            maxlength="2000"
+            disabled
+          />
+          <button id="send-button" class="primary" type="submit" disabled>
+            Send <span aria-hidden="true">➤</span>
+          </button>
+        </form>
+        <p id="chat-status" class="chat-status" role="status"></p>
+      </section>
     </main>
-
-</body>
+  </body>
 </html>
