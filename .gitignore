@@ -16,3 +16,7 @@ enchat
 enchat.exe
 *.exe
 .DS_Store
+
+handlers/accounts_test.go
+handlers/integration_test.go
+crypto/aes_test.go
